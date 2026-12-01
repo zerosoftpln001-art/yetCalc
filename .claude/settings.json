@@ -1,12 +1,19 @@
 {
   "permissions": {
     "allow": [
-      "Bash(sh scripts/preview.sh:*)"
+      "Bash(sh scripts/preview.sh:*)",
+      "Bash(git push -u origin design/:*)",
+      "Bash(git push origin design/:*)",
+      "Bash(gh pr create:*)"
     ],
     "deny": [
-      "Bash(git push:*)",
-      "Bash(git checkout master:*)",
-      "Bash(git switch master:*)",
+      "Bash(git push upstream:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git checkout main:*)",
+      "Bash(git switch main:*)",
+      "Bash(gh repo set-default:*)",
       "Edit(/app/src/main/java/**)",
       "Write(/app/src/main/java/**)",
       "Edit(/app/build.gradle.kts)",

@@ -21,5 +21,17 @@
 - 디자이너는 개발 용어를 모를 수 있다. 무엇을 바꿨는지 쉬운 말로 설명한다.
 
 ## Git
-- `design/` 으로 시작하는 브랜치에서만 작업한다. `master`에 직접 커밋하지 않는다.
-- push는 하지 않는다. 개발자가 리뷰한 뒤 올린다.
+- 원격: `origin` = 실험용 fork (zerosoftpln001-art/yetCalc), `upstream` = 원작자 저장소. `upstream`에는 절대 push하거나 PR을 열지 않는다.
+- `design/` 으로 시작하는 브랜치에서만 작업한다. `main`에 직접 커밋하지 않는다.
+- 새 작업을 시작하면 최신 `origin/main`에서 `design/<작업-이름>` 브랜치를 만든다: `git fetch origin && git switch -c design/<작업-이름> origin/main`
+
+## 작업이 끝났을 때 (디자이너가 "끝났어", "올려줘"라고 하면)
+1. `sh scripts/preview.sh after.png`로 최종 화면을 찍는다. 필요하면 바꾼 다른 화면도 찍는다.
+2. 변경을 커밋한다. 메시지는 무엇을 바꿨는지 한 줄로 쓴다.
+3. `git push -u origin design/<작업-이름>`
+4. `gh pr create --repo zerosoftpln001-art/yetCalc --base main`으로 PR을 연다. 본문에는:
+   - 바꾼 것을 쉬운 말로 요약
+   - 확인한 범위 (라이트/다크, 세로/가로 중 무엇을 봤는지)
+   - 개발자 확인이 필요한 부분 (있다면)
+5. 스크린샷은 PR 본문에 바로 올릴 수 없으니, PR 링크를 주면서 "`previews/` 폴더의 스크린샷을 PR 댓글에 끌어다 놓아 주세요"라고 안내한다.
+6. PR 링크를 디자이너에게 알려 준다. 합치는 것(merge)은 개발자가 한다.
