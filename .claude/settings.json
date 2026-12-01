@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sh scripts/preview.sh:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git checkout master:*)",
+      "Bash(git switch master:*)",
+      "Edit(/app/src/main/java/**)",
+      "Write(/app/src/main/java/**)",
+      "Edit(/app/build.gradle.kts)",
+      "Edit(/build.gradle.kts)",
+      "Edit(/gradle/**)",
+      "Edit(/app/src/main/AndroidManifest.xml)"
+    ]
+  }
+}
