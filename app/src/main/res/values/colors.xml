@@ -46,8 +46,8 @@
     <color name="numberbutton">@android:color/transparent</color>
     <color name="numberbutton_clicked">#cbdbe6</color>
 
-    <color name="eqbutton">#295979</color>
-    <color name="eqbutton_clicked">#9BC9E8</color>
+    <color name="eqbutton">#E8743B</color>
+    <color name="eqbutton_clicked">#F4B08F</color>
     <color name="eqbuttonText">#FFFFFF</color>
     
     <!-- Unit Conv -->
