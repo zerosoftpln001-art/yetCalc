@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="textExpFontSize">50sp</dimen>
+
+    <!-- Editorial grid -->
+    <dimen name="grid_margin">24dp</dimen>
+    <dimen name="deck_padding">16dp</dimen>
+    <dimen name="key_height">72dp</dimen>
+    <dimen name="key_gap">10dp</dimen>
+    <dimen name="key_gap_half">5dp</dimen>
+    <dimen name="key_corner">20dp</dimen>
+    <dimen name="key_text_size">30sp</dimen>
+    <dimen name="calc_display_size">76sp</dimen>
+    <dimen name="calc_display_height">90dp</dimen>
+    <dimen name="calc_preview_size">22sp</dimen>
+    <dimen name="calc_preview_height">32dp</dimen>
 </resources>

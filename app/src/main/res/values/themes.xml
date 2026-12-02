@@ -5,7 +5,7 @@
         <item name="calendarBackgroundColor">@color/calenderbgcolor</item>
 
         <!-- Button Colors -->
-        <item name="altButtonBgColor">@color/altbuttonbgcolor</item>
+        <item name="altButtonBgColor">@color/key_alt_bg</item>
         <item name="altButtonTextColor">@color/altbuttontext</item>
         <item name="altButtonClickedColor">@color/altbuttonclicked</item>
         <item name="calcTextDefaultColor">@color/calc_textdef</item>
@@ -24,13 +24,13 @@
         <item name="boxBackgroundColor">@color/boxbg</item>
 
         <!-- Calculator Buttons -->
-        <item name="calcButtonColor">@android:color/transparent</item>
+        <item name="calcButtonColor">@color/key_operator_bg</item>
         <item name="calcButtonClickedColor">@color/calcbutton_clicked</item>
         <item name="altRippleColor">@color/altripple</item>
 
         <!-- AC Button -->
-        <item name="acButtonColor">@color/ac</item>
-        <item name="acButtonDarkColor">@android:color/transparent</item>
+        <item name="acButtonColor">@color/key_no_ripple</item>
+        <item name="acButtonDarkColor">@color/key_clear_bg</item>
         <item name="acButtonLightColor">@color/ac_light</item>
 
         <!-- Dark Theme Elements -->
@@ -39,12 +39,12 @@
         <item name="darkViewArrowColor">@color/darkviewarrow</item>
 
         <!-- Number Buttons -->
-        <item name="numberButtonColor">@android:color/transparent</item>
-        <item name="numberButtonClickedColor">@color/numberbutton_clicked</item>
+        <item name="numberButtonColor">@color/key_number_bg</item>
+        <item name="numberButtonClickedColor">@color/key_no_ripple</item>
 
         <!-- Equals Button -->
-        <item name="equalsButtonColor">@color/eqbutton</item>
-        <item name="equalsButtonClickedColor">@color/eqbutton_clicked</item>
+        <item name="equalsButtonColor">@color/key_equal_bg</item>
+        <item name="equalsButtonClickedColor">@color/key_no_ripple</item>
         <item name="equalsButtonTextColor">@color/eqbuttonText</item>
 
         <!-- Unit Conversion -->
@@ -300,6 +300,37 @@
         <item name="android:textCursorDrawable">@null</item>
     </style>
     
+    <!-- Editorial display -->
+    <style name="MonoCaption">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">?attr/textResultColor</item>
+    </style>
+
+    <style name="CalcTextResEditorial" parent="CalcTextRes">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:layout_height">@dimen/calc_preview_height</item>
+        <item name="android:textSize">@dimen/calc_preview_size</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_marginEnd">@dimen/grid_margin</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="CalcTextExpEditorial" parent="CalcTextExp">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:layout_height">@dimen/calc_display_height</item>
+        <item name="android:textSize">@dimen/calc_display_size</item>
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="android:layout_marginStart">@dimen/grid_margin</item>
+        <item name="android:layout_marginEnd">@dimen/grid_margin</item>
+        <item name="android:letterSpacing">-0.04</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
     <style name="CircularButton" parent="Widget.Material3.Button">
         <item name="android:padding">0dp</item>
         <item name="iconPadding">0dp</item>
@@ -327,7 +358,7 @@
 
     <style name="CircularButtonOverlay" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">@dimen/key_corner</item>
     </style>
 
     <style name="ACButton" parent="CircularButton">
@@ -338,7 +369,7 @@
 
     <style name="SpecialButtons" parent="CircularButton">
         <item name="backgroundTint">?attr/calcButtonColor</item>
-        <item name="rippleColor">?attr/calcButtonClickedColor</item>
+        <item name="rippleColor">?attr/numberButtonClickedColor</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
     </style>
 

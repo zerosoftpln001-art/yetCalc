@@ -2,4 +2,17 @@
 <resources>
     <dimen name="last_chip_margin_end">10dp</dimen>
     <dimen name="textExpFontSize">20sp</dimen>
+
+    <!-- Editorial grid -->
+    <dimen name="grid_margin">20dp</dimen>
+    <dimen name="deck_padding">12dp</dimen>
+    <dimen name="key_height">60dp</dimen>
+    <dimen name="key_gap">8dp</dimen>
+    <dimen name="key_gap_half">4dp</dimen>
+    <dimen name="key_corner">16dp</dimen>
+    <dimen name="key_text_size">26sp</dimen>
+    <dimen name="calc_display_size">60sp</dimen>
+    <dimen name="calc_display_height">72dp</dimen>
+    <dimen name="calc_preview_size">20sp</dimen>
+    <dimen name="calc_preview_height">28dp</dimen>
 </resources>

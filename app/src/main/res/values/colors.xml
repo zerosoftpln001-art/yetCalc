@@ -9,50 +9,60 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- BG Color -->
-    <color name="calc_bgdef">#FFFFFF</color>
+    <color name="calc_bgdef">#F2EEE5</color>
     <color name="calenderbgcolor">#FFFFFF</color>
 
     <!-- Alt Button Colors -->
-    <color name="altbuttonbgcolor">#FFFFFF</color>
-    <color name="altbuttontext">#2C2C2C</color>
-    <color name="altbuttonclicked">#DADADA</color>
+    <color name="altbuttonbgcolor">#F2EEE5</color>
+    <color name="altbuttontext">#1D1D1B</color>
+    <color name="altbuttonclicked">#E3DDD0</color>
 
-    <color name="calc_textdef">#425564</color>
+    <color name="calc_textdef">#1D1D1B</color>
     <color name="eastereggTextColor">#A0CAAB</color>
 
-    <color name="modeborder">#50425564</color>
-    <color name="popupBG">#FFFFFF</color>
+    <color name="modeborder">#2E1D1D1B</color>
+    <color name="popupBG">#FBF9F4</color>
 
-    <color name="textres">#595959</color>
+    <color name="textres">#77726A</color>
     <color name="disabledTextPG">#9D3E3E3E</color>
-    <color name="textexp">#121212</color>
+    <color name="textexp">#1D1D1B</color>
     <color name="altheader">#333333</color>
     <color name="danger">#616161</color>
     <color name="alticoncolor">#626262</color>
     <color name="boxbg">#EFEFEF</color>
 
     <color name="calcbutton">@android:color/transparent</color>
-    <color name="calcbutton_clicked">#cbdbe6</color>
+    <color name="calcbutton_clicked">#D9D3C6</color>
     <color name="altripple">#C1D0DB</color>
 
     <color name="ac">#cbdbe6</color>
     <color name="ac_dark">@android:color/transparent</color>
-    <color name="ac_light">#752C4E</color>
+    <color name="ac_light">#F2EEE5</color>
 
-    <color name="darkview">#FFE1EC</color>
-    <color name="darkcircleview">#FFE1EC</color>
-    <color name="darkviewarrow">#425564</color>
+    <color name="darkview">#E8E3D8</color>
+    <color name="darkcircleview">#E8E3D8</color>
+    <color name="darkviewarrow">#1D1D1B</color>
 
     <color name="numberbutton">@android:color/transparent</color>
     <color name="numberbutton_clicked">#cbdbe6</color>
 
-    <color name="eqbutton">#E8743B</color>
-    <color name="eqbutton_clicked">#F4B08F</color>
-    <color name="eqbuttonText">#FFFFFF</color>
+    <color name="eqbutton">#C8F031</color>
+    <color name="eqbutton_clicked">#B2D622</color>
+    <color name="eqbuttonText">#1D1D1B</color>
     
     <!-- Unit Conv -->
     <color name="tabnotselected">#55626A</color>
     <color name="tabselected">#9BC9E8</color>
+
+    <!-- Editorial keypad (light) -->
+    <color name="key_number">#FBF9F4</color>
+    <color name="key_number_pressed">#DCD6CA</color>
+    <color name="key_operator">#D9D3C6</color>
+    <color name="key_operator_pressed">#C8C1B2</color>
+    <color name="key_clear">#1D1D1B</color>
+    <color name="key_clear_pressed">#3A3A35</color>
+    <color name="key_alt_pressed">#E3DDD0</color>
+    <color name="key_no_ripple">@android:color/transparent</color>
 
     <!-- AMOLED variants -->
     <color name="amoled_calc_bgdef">@android:color/black</color>
