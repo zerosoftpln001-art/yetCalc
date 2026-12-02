@@ -39,8 +39,8 @@
     <color name="ac_dark">@android:color/transparent</color>
     <color name="ac_light">#752C4E</color>
 
-    <color name="darkview">#e1f3ff</color>
-    <color name="darkcircleview">#e1f3ff</color>
+    <color name="darkview">#FFE1EC</color>
+    <color name="darkcircleview">#FFE1EC</color>
     <color name="darkviewarrow">#425564</color>
 
     <color name="numberbutton">@android:color/transparent</color>
