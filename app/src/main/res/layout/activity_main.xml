@@ -28,22 +28,44 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/commonContainer">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            android:paddingStart="@dimen/grid_margin"
+            android:paddingEnd="@dimen/grid_margin">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/MonoCaption"
+                android:text="@string/caption_display_left" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/MonoCaption"
+                android:text="@string/caption_display_right" />
+        </LinearLayout>
+
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/textres"
             android:layout_width="match_parent"
-            style="@style/CalcTextRes"
-            android:fontFamily="@font/nunitosans"
+            style="@style/CalcTextResEditorial"
             tools:ignore="RtlSymmetry" />
 
         <yetzio.yetcalc.widget.CalcText
             android:id="@+id/textexpression"
             android:layout_width="match_parent"
-            android:fontFamily="@font/nunitosans"
-            style="@style/CalcTextExp"/>
+            style="@style/CalcTextExpEditorial"/>
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/commonContainer"
+        android:paddingStart="@dimen/key_gap_half"
+        android:paddingEnd="@dimen/key_gap_half"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
@@ -176,65 +198,99 @@
                 android:background="?attr/darkViewColor" />
 
             <ScrollView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingStart="@dimen/deck_padding"
+                android:paddingEnd="@dimen/deck_padding"
                 android:layout_gravity="center_horizontal">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingBottom="16dp">
+
+                    <!-- Caption -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="44dp"
+                        android:paddingStart="@dimen/key_gap_half"
+                        android:paddingEnd="@dimen/key_gap_half">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            style="@style/MonoCaption"
+                            android:text="@string/caption_keypad_left" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/MonoCaption"
+                            android:text="@string/caption_keypad_right" />
+                    </LinearLayout>
 
                     <!-- Calc Buttons -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="50dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/acbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/ACButton"
                             android:text="@string/ac_buttontext"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/powerbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/SpecialButtons"
                             android:text="@string/powerbutton"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/percentbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/percent_bttext"
                             style="@style/SpecialButtons"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/divideop"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/SpecialButtons"
                             android:text="@string/dividetext"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
                     </LinearLayout>
 
@@ -242,208 +298,240 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberseven"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberseven"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numbereight"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numbereight"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numbernine"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numbernine"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/mulop"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/mulop"
                             style="@style/SpecialButtons"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberfour"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberfour"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberfive"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberfive"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numbersix"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numbersix"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/minusop"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/minusop"
                             style="@style/SpecialButtons"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberone"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberone"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numbertwo"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numbertwo"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberthree"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberthree"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/plusop"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/plusop"
                             style="@style/SpecialButtons"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberzero"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberzero"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/pointbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/point_text"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/commabutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/commachar"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/equalop"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/equalop"
                             style="@style/EqualButton"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
                     </LinearLayout>
 
@@ -473,26 +561,54 @@
                 android:background="?attr/darkViewColor"/>
 
             <ScrollView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingStart="@dimen/deck_padding"
+                android:paddingEnd="@dimen/deck_padding"
                 android:layout_gravity="center_horizontal">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingBottom="16dp">
+
+                    <!-- Caption -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="44dp"
+                        android:paddingStart="@dimen/key_gap_half"
+                        android:paddingEnd="@dimen/key_gap_half">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            style="@style/MonoCaption"
+                            android:text="@string/caption_functions_left" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/MonoCaption"
+                            android:text="@string/caption_functions_right" />
+                    </LinearLayout>
 
                     <!-- Calc Buttons -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="50dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/calcmodeDropdown"
-                            android:layout_marginEnd="10dp"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_gravity="center_vertical"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             style="@style/OthModeSelector">
@@ -508,10 +624,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/gradbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/SpecialButtons"
                             android:text="@string/gradtext"
                             android:textSize="16sp"
@@ -519,10 +637,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/lambertWzerobutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/lambertzerotext"
                             style="@style/SpecialButtons"
                             android:textSize="20sp"
@@ -530,10 +650,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/anglebutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/SpecialButtons"
                             android:text="@string/radiantext"
                             android:textSize="20sp"
@@ -544,16 +666,18 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/otherconstbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/goldenratio"
                             android:textSize="18sp"
@@ -561,10 +685,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/factbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/factorialtext"
                             android:textSize="16sp"
@@ -572,10 +698,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/spacebutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/spacetext"
                             android:textSize="16sp"
@@ -583,10 +711,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/angleconvbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/radconvtext"
                             style="@style/SpecialButtons"
                             android:textSize="16sp"
@@ -596,16 +726,18 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/sinbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/sintext"
                             android:textSize="18sp"
@@ -613,10 +745,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/cosbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/costext"
                             android:textSize="18sp"
@@ -624,18 +758,22 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/varbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="x"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/varModeDropdown"
-                            android:layout_marginEnd="20dp"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_gravity="center_vertical"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/OthModeSelector">
@@ -653,16 +791,18 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/tanbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/tantext"
                             android:textSize="18sp"
@@ -670,10 +810,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/eulernumbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/eulersnumber"
                             android:textSize="18sp"
@@ -681,10 +823,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/naturallogbt"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/naturallogtext"
                             android:textSize="18sp"
@@ -692,10 +836,12 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/commonlogbt"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/commonlogtext"
                             style="@style/SpecialButtons"
                             android:textSize="18sp"
@@ -705,37 +851,43 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal"
-                        android:layout_marginTop="20dp">
+                        android:layout_marginTop="@dimen/key_gap">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/numberzerosecond"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginStart="18dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/numberzero"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/pointbuttonsecond"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             style="@style/NumberButton"
                             android:text="@string/point_text"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/sqrtbutton"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
                             style="@style/NumberButton"
                             android:text="@string/sqroot"
                             android:textSize="18sp"
@@ -743,13 +895,15 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/equalopsecond"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_marginEnd="20dp"
-                            android:fontFamily="@font/nunitosans"
+                            android:layout_marginStart="@dimen/key_gap_half"
+                            android:layout_marginEnd="@dimen/key_gap_half"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="@dimen/key_height"
+                            android:fontFamily="sans-serif"
                             android:text="@string/equalop"
                             style="@style/EqualButton"
-                            android:textSize="28sp"
+                            android:textSize="@dimen/key_text_size"
                             />
                     </LinearLayout>
 

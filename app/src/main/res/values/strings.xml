@@ -36,7 +36,7 @@
     <string name="numbertwo" translatable="false">2</string>
     <string name="numberthree" translatable="false">3</string>
     <string name="plusop" translatable="false">+</string>
-    <string name="numberzero" translatable="false">𝟬</string>
+    <string name="numberzero" translatable="false">0</string>
     <string name="point_text" translatable="false">.</string>
     <string name="equalop" translatable="false">=</string>
     <string name="radiantext" translatable="false">RAD</string>
@@ -1193,4 +1193,11 @@
 
     <string name="dtmFormattitle">Date Format (Currency)</string>
     <string name="dtmFormatsubtext">Select the desired date format that you understand</string>
+    <!-- Editorial captions (design labels) -->
+    <string name="caption_display_left" translatable="false">YC—01 / CALC</string>
+    <string name="caption_display_right" translatable="false">DISPLAY</string>
+    <string name="caption_keypad_left" translatable="false">KEYPAD</string>
+    <string name="caption_keypad_right" translatable="false">4 × 5</string>
+    <string name="caption_functions_left" translatable="false">FUNCTIONS</string>
+    <string name="caption_functions_right" translatable="false">SCI</string>
 </resources>
