@@ -104,4 +104,10 @@
     <color name="amoled_tabnotselected">#808080</color>
     <color name="amoled_tabselected">#A0CAAB</color>
 
+    <!-- App icon (EasyCalc) -->
+    <color name="icon_ivory">#F2EEE5</color>
+    <color name="icon_charcoal">#1D1D1B</color>
+    <color name="icon_neutral">#D9D3C6</color>
+    <color name="icon_lime">#C8F031</color>
+
 </resources>
