@@ -1,6 +1,6 @@
 <resources>
     <string name="author_name" translatable="false">Yet Zio</string>
-    <string name="app_name" translatable="false">yetCalc</string>
+    <string name="app_name" translatable="false">EasyCalc</string>
     <string name="VERSION_NUM" translatable="false">2.0.8</string>
     <string name="VERSION_NAMEANDNUM">Fine Tuned (2.0.8)</string>
     <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
